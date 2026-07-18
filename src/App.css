@@ -1,0 +1,171 @@
+.app {
+  min-height: 100vh;
+  transition: background 0.25s, color 0.25s;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app.light {
+  --bg: #f6f5f2;
+  --surface: #ffffff;
+  --text: #22222a;
+  --muted: #6b6b76;
+  --border: #e2e1e6;
+  --accent: #7c3aed;
+  --accent-text: #ffffff;
+  --danger: #dc2626;
+}
+
+.app.dark {
+  --bg: #15161c;
+  --surface: #1f2028;
+  --text: #ececf1;
+  --muted: #9a9aa6;
+  --border: #33343f;
+  --accent: #a78bfa;
+  --accent-text: #16161d;
+  --danger: #f87171;
+}
+
+.app main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px 16px 0;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.theme-toggle {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Form */
+.note-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.note-form input,
+.note-form textarea,
+.note-item input,
+.note-item textarea {
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font: inherit;
+  resize: vertical;
+}
+
+.note-form input:focus,
+.note-form textarea:focus,
+.note-item input:focus,
+.note-item textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.note-form button[type='submit'] {
+  align-self: flex-end;
+  background: var(--accent);
+  color: var(--accent-text);
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* Notes */
+.note-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.note-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.note-item h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.note-item p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.note-item small {
+  color: var(--muted);
+}
+
+.note-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.note-actions button {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.note-actions button:hover {
+  border-color: var(--accent);
+}
+
+.note-actions button.danger {
+  color: var(--danger);
+}
+
+.note-actions button.danger:hover {
+  border-color: var(--danger);
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+}
